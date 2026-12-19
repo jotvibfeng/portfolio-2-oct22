@@ -1,11 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowLeft,
-  Check,
-  ExternalLink,
-  GitBranch,
-  Link2,
-} from 'lucide-react';
+import { ArrowLeft, Check, ExternalLink, GitBranch, Link2 } from 'lucide-react';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { projects } from '@/data/projects';
 
@@ -27,14 +21,17 @@ function RouteComponent() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
 
-  async function copyProjectLink() {
+  async function copyLiveLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(project.liveUrl);
       setCopied(true);
+      setTimeout(() => setCopied(false), 1000);
       setCopyError(null);
     } catch (error) {
       console.error('Unable to copy the project link:', error);
-      setCopyError('Could not copy the link. Please copy it from the address bar.');
+      setCopyError(
+        'Could not copy the link. Please copy it from the address bar.',
+      );
     }
   }
 
@@ -63,10 +60,14 @@ function RouteComponent() {
           <div className='mt-6 flex flex-wrap gap-3'>
             <button
               type='button'
-              onClick={copyProjectLink}
+              onClick={copyLiveLink}
               className='inline-flex items-center gap-2 rounded-md border border-neutral-600 px-4 py-2 text-sm font-medium transition-colors hover:border-white hover:bg-white hover:text-black'
             >
-              {copied ? <Check className='size-4' /> : <Link2 className='size-4' />}
+              {copied ? (
+                <Check className='size-4' />
+              ) : (
+                <Link2 className='size-4' />
+              )}
               {copied ? 'Link copied' : 'Copy link'}
             </button>
             <a
@@ -90,7 +91,10 @@ function RouteComponent() {
           </div>
 
           {copyError && (
-            <p className='mt-3 text-sm text-red-300' role='alert'>
+            <p
+              className='mt-3 text-sm text-red-300'
+              role='alert'
+            >
               {copyError}
             </p>
           )}
