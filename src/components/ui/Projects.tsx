@@ -53,6 +53,7 @@ export const Projects = () => {
                 <p className='mt-2 line-clamp-2 text-sm leading-6 text-neutral-300'>
                   {project.teaser}
                 </p>
+
                 <span className='mt-5 flex items-center gap-2 text-sm font-medium text-white'>
                   View project
                   <ArrowUpRight className='size-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1' />

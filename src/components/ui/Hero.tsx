@@ -35,6 +35,17 @@ export const Hero = () => {
         >
           My Projects
         </Button>
+        <Button
+          render={
+            <a
+              href='/CV-2026.pdf'
+              download='Joakim-CV.pdf'
+            />
+          }
+          className='text-black'
+        >
+          Download CV
+        </Button>
       </motion.div>
     </motion.section>
   );

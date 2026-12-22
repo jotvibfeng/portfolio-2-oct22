@@ -2,6 +2,7 @@ export interface Project {
   slug: string;
   title: string;
   teaser: string;
+  techStack: string[];
   description: string;
   thumbnail: string;
   image: string;
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     slug: 'css-framework',
     title: 'CSS Framework',
     teaser: 'A custom CSS framework for rapid web development.',
+    techStack: ['HTML', 'Tailwind CSS', 'JavaScript'],
     description:
       'This project involves creating a custom CSS framework that simplifies the process of building responsive and visually appealing web pages.',
     thumbnail: '/images/css-framework.jpeg',
@@ -33,6 +35,7 @@ export const projects: Project[] = [
   {
     slug: 'javascript-framework',
     title: 'JavaScript Framework',
+    techStack: ['React Next.js', 'TypeScript', 'HTML', 'CSS', 'Vite'],
     teaser:
       'A custom JavaScript framework for building dynamic web applications.',
     description:
@@ -52,6 +55,13 @@ export const projects: Project[] = [
   {
     slug: 'semester-project-2',
     title: 'Semester Project 2',
+    techStack: [
+      'Tanstack React Query',
+      'TypeScript',
+      'HTML',
+      'Tailwind CSS',
+      'Vite',
+    ],
     teaser: 'A comprehensive project developed during the semester.',
     description:
       'This project showcases the skills and knowledge acquired throughout the semester, combining various technologies and methodologies.',

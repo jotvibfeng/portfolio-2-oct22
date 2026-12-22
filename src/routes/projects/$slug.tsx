@@ -2,6 +2,19 @@ import { useState } from 'react';
 import { ArrowLeft, Check, ExternalLink, GitBranch, Link2 } from 'lucide-react';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { projects } from '@/data/projects';
+import type { IconType } from 'react-icons';
+import { FaCss3Alt } from 'react-icons/fa';
+import {
+  SiHtml5,
+  SiTailwindcss,
+  SiJavascript,
+  SiReact,
+  SiTypescript,
+  SiReactquery,
+  SiTanstack,
+  SiNextdotjs,
+  SiVite,
+} from 'react-icons/si';
 
 export const Route = createFileRoute('/projects/$slug')({
   loader: ({ params }) => {
@@ -15,6 +28,17 @@ export const Route = createFileRoute('/projects/$slug')({
   },
   component: RouteComponent,
 });
+
+const techIcons: Record<string, IconType | undefined> = {
+  HTML: SiHtml5,
+  CSS: FaCss3Alt,
+  JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
+  'Tailwind CSS': SiTailwindcss,
+  'React Next.js': SiNextdotjs,
+  'Tanstack React Query': SiReactquery,
+  Vite: SiVite,
+};
 
 function RouteComponent() {
   const { project } = Route.useLoaderData();
@@ -110,6 +134,29 @@ function RouteComponent() {
             {project.imageCaption}
           </figcaption>
         </figure>
+
+        <h2 className='text-2xl mt-4 font-semibold'>Techstack:</h2>
+        <div className='mt-5 flex flex-wrap gap-3'>
+          {project.techStack.map((tech) => {
+            const Icon = techIcons[tech];
+            <h2>Techstack:</h2>;
+
+            return (
+              <span
+                key={tech}
+                className='flex items-center gap-2 rounded-md border border-neutral-600 px-3 py-2 text-sm'
+              >
+                {Icon && (
+                  <Icon
+                    aria-hidden='true'
+                    className='size-5'
+                  />
+                )}
+                {tech}
+              </span>
+            );
+          })}
+        </div>
 
         <section className='mt-10 border-t border-neutral-600 pt-10'>
           <h2 className='text-2xl font-semibold'>About the project</h2>
